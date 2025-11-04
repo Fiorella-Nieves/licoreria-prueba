@@ -17,6 +17,74 @@ namespace Ezel_Market.Data.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.10");
 
+            modelBuilder.Entity("Categori", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Descripcion")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categorias");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Descripcion = "Bebidas a base de cebada fermentada",
+                            Nombre = "Cervezas"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Descripcion = "Bebidas a base de uva fermentada",
+                            Nombre = "Vinos"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Descripcion = "Destilados de uva",
+                            Nombre = "Piscos"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Descripcion = "Destilados de caña de azúcar",
+                            Nombre = "Rones"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Descripcion = "Destilados de grano envejecidos en madera",
+                            Nombre = "Whisky"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Descripcion = "Destilados de agave azul",
+                            Nombre = "Tequila"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Descripcion = "Destilados blancos y ginebras",
+                            Nombre = "Vodka y Gin"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Descripcion = "Mezcladores, gaseosas y otros",
+                            Nombre = "Complementos"
+                        });
+                });
+
             modelBuilder.Entity("Ezel_Market.Models.Usuarios", b =>
                 {
                     b.Property<string>("Id")
@@ -238,6 +306,44 @@ namespace Ezel_Market.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Products", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Descripcion")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("GradoAlcohol")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Imagen")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Marca")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Precio")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Stock")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoriaId");
+
+                    b.ToTable("Productos");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -287,6 +393,22 @@ namespace Ezel_Market.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Products", b =>
+                {
+                    b.HasOne("Categori", "Categoria")
+                        .WithMany("Productos")
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Categoria");
+                });
+
+            modelBuilder.Entity("Categori", b =>
+                {
+                    b.Navigation("Productos");
                 });
 #pragma warning restore 612, 618
         }

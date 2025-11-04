@@ -7,6 +7,13 @@ namespace Ezel_Market.Data;
 
 public class ApplicationDbContext : IdentityDbContext<Usuarios>
 {
+
+    //PRODUCTOS Y CATEGORIAS JALA
+    public DbSet<Products> Productos { get; set; }
+    public DbSet<Categori> Categorias { get; set; }
+
+    //FIN PRODUCTOS Y CATEGORIAS JALA
+
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
     {
@@ -16,7 +23,7 @@ public class ApplicationDbContext : IdentityDbContext<Usuarios>
         base.OnModelCreating(builder);
         builder.Entity<Usuarios>().ToTable("t_usuario");
 
-                // SEED DATA PARA para Roles
+        // SEED DATA PARA para Roles
         builder.Entity<IdentityRole>().HasData(
              new IdentityRole
              {
@@ -34,6 +41,16 @@ public class ApplicationDbContext : IdentityDbContext<Usuarios>
             }
         );
         
+        builder.Entity<Categori>().HasData(
+            new Categori { Id = 1, Nombre = "Cervezas", Descripcion = "Bebidas a base de cebada fermentada" },
+            new Categori { Id = 2, Nombre = "Vinos", Descripcion = "Bebidas a base de uva fermentada" },
+            new Categori { Id = 3, Nombre = "Piscos", Descripcion = "Destilados de uva" },
+            new Categori { Id = 4, Nombre = "Rones", Descripcion = "Destilados de caña de azúcar" },
+            new Categori { Id = 5, Nombre = "Whisky", Descripcion = "Destilados de grano envejecidos en madera" },
+            new Categori { Id = 6, Nombre = "Tequila", Descripcion = "Destilados de agave azul" },
+            new Categori { Id = 7, Nombre = "Vodka y Gin", Descripcion = "Destilados blancos y ginebras" },
+            new Categori { Id = 8, Nombre = "Complementos", Descripcion = "Mezcladores, gaseosas y otros" }
+        );
     }
 
     
